@@ -75,14 +75,14 @@ function Dialog({ anlass, onSchliessen }: { anlass: Anlass; onSchliessen: () => 
         {zustand === 'gesendet' ? (
           <>
             <p className="text-sm text-zinc-600">Wir schauen uns das an. {art === 'inserat' ? 'Wenn das Inserat gegen unsere Regeln verstößt, nehmen wir es offline und informieren den Inserenten.' : 'Wenn du eine E-Mail angegeben hast, melden wir uns bei Rückfragen.'}</p>
-            <button onClick={onSchliessen} className="self-end h-10 px-5 rounded-lg bg-black text-white text-sm font-bold">Schließen</button>
+            <button onClick={onSchliessen} className="self-end h-10 px-5 rounded-lg bg-marke text-white text-sm font-bold">Schließen</button>
           </>
         ) : (
           <form onSubmit={senden} className="flex flex-col gap-4">
             <div className="flex flex-wrap gap-1.5">
               {ARTEN.map(a => (
                 <button type="button" key={a.wert} onClick={() => setArt(a.wert)}
-                  className={`px-3 py-1.5 rounded-full border text-xs font-bold transition ${art === a.wert ? 'border-black bg-black text-white' : 'border-zinc-200 text-zinc-600 hover:border-black'}`}>
+                  className={`px-3 py-1.5 rounded-full border text-xs font-bold transition ${art === a.wert ? 'border-marke bg-marke text-white' : 'border-zinc-200 text-zinc-600 hover:border-marke'}`}>
                   {a.name}
                 </button>
               ))}
@@ -93,13 +93,13 @@ function Dialog({ anlass, onSchliessen }: { anlass: Anlass; onSchliessen: () => 
             <label className="flex flex-col gap-1.5">
               <span className="text-xs font-bold text-zinc-700">Beschreibung</span>
               <textarea required minLength={5} maxLength={3000} rows={5} value={nachricht} onChange={(e) => setNachricht(e.target.value)} placeholder={hinweis}
-                className="w-full border border-zinc-200 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-black/10 focus:border-black outline-none resize-y" />
+                className="w-full border border-zinc-200 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-marke/15 focus:border-marke outline-none resize-y" />
             </label>
             {!nutzer && (
               <label className="flex flex-col gap-1.5">
                 <span className="text-xs font-bold text-zinc-700">E-Mail für Rückfragen <span className="font-normal text-zinc-500">(freiwillig)</span></span>
                 <input type="email" maxLength={200} value={email} onChange={(e) => setEmail(e.target.value)}
-                  className="w-full h-10 border border-zinc-200 rounded-lg px-3 text-sm focus:ring-2 focus:ring-black/10 focus:border-black outline-none" />
+                  className="w-full h-10 border border-zinc-200 rounded-lg px-3 text-sm focus:ring-2 focus:ring-marke/15 focus:border-marke outline-none" />
               </label>
             )}
             <p className="text-[11px] text-zinc-500">Mit der Meldung speichern wir die aktuelle Seitenadresse und deinen Browsertyp, damit wir Fehler nachvollziehen können. Mehr dazu in der <Link href="/datenschutz/" onClick={onSchliessen} className="underline underline-offset-2">Datenschutzerklärung</Link>.</p>
@@ -110,7 +110,7 @@ function Dialog({ anlass, onSchliessen }: { anlass: Anlass; onSchliessen: () => 
             {zustand === 'fehler' && <p className="text-sm text-red-600">Die Meldung konnte nicht gesendet werden. Bitte versuche es noch einmal.</p>}
             <div className="flex justify-end gap-2">
               <button type="button" onClick={onSchliessen} className="h-10 px-4 rounded-lg text-sm font-semibold text-zinc-600 hover:bg-zinc-100">Abbrechen</button>
-              <button type="submit" disabled={zustand === 'sendet'} className="h-10 px-5 rounded-lg bg-black text-white text-sm font-bold disabled:opacity-50">
+              <button type="submit" disabled={zustand === 'sendet'} className="h-10 px-5 rounded-lg bg-marke text-white text-sm font-bold disabled:opacity-50">
                 {zustand === 'sendet' ? 'Wird gesendet…' : 'Meldung senden'}
               </button>
             </div>

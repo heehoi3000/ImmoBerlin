@@ -245,7 +245,7 @@ function Gebaeude3D({ start, hervor }: { start: boolean; hervor?: { lat: number;
   return (
     <button type="button" onClick={() => setAn(x => !x)} aria-pressed={an}
       title={an ? '3D-Ansicht ausschalten' : '3D-Ansicht einschalten'}
-      className={`karte-3d absolute right-2.5 top-[92px] z-[2] w-9 h-9 rounded-xl text-[12px] font-extrabold shadow-[0_2px_10px_rgba(0,0,0,.15)] ${an ? 'bg-zinc-900 text-white' : 'bg-white text-zinc-900 hover:bg-zinc-100'}`}>
+      className={`karte-3d absolute right-2.5 top-[92px] z-[2] w-9 h-9 rounded-xl text-[12px] font-extrabold shadow-[0_2px_10px_rgba(0,0,0,.15)] ${an ? 'bg-marke text-white' : 'bg-white text-zinc-900 hover:bg-zinc-100'}`}>
       3D
     </button>
   );

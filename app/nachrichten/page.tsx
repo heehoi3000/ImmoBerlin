@@ -56,7 +56,7 @@ export default function Postfach() {
         <div className="max-w-md w-full bg-white border border-zinc-200 rounded-2xl p-8 text-center flex flex-col gap-4">
           <h1 className="text-2xl font-bold tracking-tight">Nachrichten</h1>
           <p className="text-sm text-zinc-600">Melde dich an, um Anfragen zu deinen Inseraten zu lesen.</p>
-          <Link href="/konto/?weiter=/nachrichten/" className="h-11 rounded-lg bg-black text-white text-sm font-bold flex items-center justify-center">Anmelden</Link>
+          <Link href="/konto/?weiter=/nachrichten/" className="h-11 rounded-lg bg-marke text-white text-sm font-bold flex items-center justify-center">Anmelden</Link>
         </div>
       </div>
     );
@@ -74,7 +74,7 @@ export default function Postfach() {
       <div className="flex gap-1.5">
         {([['eingang', 'Eingang'], ['gesendet', 'Gesendet']] as const).map(([w, t]) => (
           <button key={w} onClick={() => { setAnsicht(w); setOffen(null); }}
-            className={`px-4 py-2 rounded-full border text-sm font-bold transition ${ansicht === w ? 'border-black bg-black text-white' : 'border-zinc-200 text-zinc-600 hover:border-black'}`}>
+            className={`px-4 py-2 rounded-full border text-sm font-bold transition ${ansicht === w ? 'border-marke bg-marke text-white' : 'border-zinc-200 text-zinc-600 hover:border-marke'}`}>
             {t}{w === 'eingang' && ungelesen > 0 ? ` (${ungelesen} neu)` : ''}
           </button>
         ))}
@@ -91,7 +91,7 @@ export default function Postfach() {
           const neu = ansicht === 'eingang' && !n.gelesen;
           const betreff = `Ihre Anfrage zu „${n.anzeigen?.titel ?? 'meinem Inserat'}“`;
           return (
-            <div key={n.id} className={`bg-white border rounded-2xl transition ${neu ? 'border-black' : 'border-zinc-200'}`}>
+            <div key={n.id} className={`bg-white border rounded-2xl transition ${neu ? 'border-marke' : 'border-zinc-200'}`}>
               <button onClick={() => oeffnen(n)} aria-expanded={offen === n.id} className="w-full text-left p-4 flex items-start gap-3">
                 <span className={`mt-1.5 w-2 h-2 rounded-full shrink-0 ${neu ? 'bg-red-700' : 'bg-transparent'}`} />
                 <span className="flex-1 min-w-0">
@@ -112,9 +112,9 @@ export default function Postfach() {
                         <span>{n.email}</span>{n.telefon && <span>{n.telefon}</span>}
                       </div>
                       <div className="flex flex-wrap gap-2 text-sm font-semibold">
-                        <a href={`mailto:${n.email}?subject=${encodeURIComponent(betreff)}`} className="h-9 px-4 rounded-lg bg-black text-white flex items-center hover:bg-zinc-800">Per E-Mail antworten</a>
-                        {n.telefon && <a href={`tel:${n.telefon.replace(/[^\d+]/g, '')}`} className="h-9 px-4 rounded-lg border border-zinc-200 flex items-center hover:border-black">Anrufen</a>}
-                        <Link href={`/anzeige/?id=${n.anzeige_id}`} className="h-9 px-4 rounded-lg border border-zinc-200 flex items-center hover:border-black">Inserat ansehen</Link>
+                        <a href={`mailto:${n.email}?subject=${encodeURIComponent(betreff)}`} className="h-9 px-4 rounded-lg bg-marke text-white flex items-center hover:bg-marke-dunkel">Per E-Mail antworten</a>
+                        {n.telefon && <a href={`tel:${n.telefon.replace(/[^\d+]/g, '')}`} className="h-9 px-4 rounded-lg border border-zinc-200 flex items-center hover:border-marke">Anrufen</a>}
+                        <Link href={`/anzeige/?id=${n.anzeige_id}`} className="h-9 px-4 rounded-lg border border-zinc-200 flex items-center hover:border-marke">Inserat ansehen</Link>
                         <button onClick={() => loeschen(n)} className="h-9 px-4 rounded-lg text-red-700 hover:bg-red-50">Löschen</button>
                       </div>
                     </>

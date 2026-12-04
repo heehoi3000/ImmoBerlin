@@ -56,7 +56,7 @@ const LEER: Formular = {
 
 const ENERGIETRAEGER = ['Gas', 'Öl', 'Fernwärme', 'Wärmepumpe', 'Strom', 'Holz/Pellets', 'Solar', 'Blockheizkraftwerk', 'Sonstige'];
 
-const feld = "w-full h-11 border border-zinc-200 rounded-lg px-3 text-sm bg-white focus:ring-2 focus:ring-black/10 focus:border-black outline-none";
+const feld = "w-full h-11 border border-zinc-200 rounded-lg px-3 text-sm bg-white focus:ring-2 focus:ring-marke/15 focus:border-marke outline-none";
 const zahl = (s: string) => { const n = parseFloat(s.replace(',', '.')); return Number.isFinite(n) ? n : null; };
 // Mbit/s als ganze Zahl im erlaubten Bereich, sonst leer (Prüfung in der Datenbank: 1 bis 100.000)
 const ganzMbit = (s: string) => { const n = Math.round(zahl(s) ?? 0); return n >= 1 && n <= 100000 ? n : null; };
@@ -89,7 +89,7 @@ function Auswahl<T extends string>({ werte, wert, onChange }: { werte: { wert: T
     <div className="flex flex-wrap gap-1.5">
       {werte.map(w => (
         <button type="button" key={w.wert} onClick={() => onChange(w.wert)}
-          className={`px-3.5 py-2 rounded-full border text-sm font-semibold transition ${wert === w.wert ? 'border-black bg-black text-white' : 'border-zinc-200 text-zinc-600 hover:border-black'}`}>
+          className={`px-3.5 py-2 rounded-full border text-sm font-semibold transition ${wert === w.wert ? 'border-marke bg-marke text-white' : 'border-zinc-200 text-zinc-600 hover:border-marke'}`}>
           {w.name}
         </button>
       ))}
@@ -289,7 +289,7 @@ export default function Inserieren() {
         <div className="max-w-md w-full bg-white border border-zinc-200 rounded-2xl p-8 text-center flex flex-col gap-4">
           <h1 className="text-2xl font-bold tracking-tight">Kostenlos inserieren</h1>
           <p className="text-sm text-zinc-600">Melde dich an oder erstelle ein Konto, um deine Wohnung oder dein Haus zu inserieren. Das dauert keine Minute.</p>
-          <Link href="/konto/?weiter=/inserieren/" className="h-11 rounded-lg bg-black text-white text-sm font-bold flex items-center justify-center hover:bg-zinc-800">Anmelden oder registrieren</Link>
+          <Link href="/konto/?weiter=/inserieren/" className="h-11 rounded-lg bg-marke text-white text-sm font-bold flex items-center justify-center hover:bg-marke-dunkel">Anmelden oder registrieren</Link>
         </div>
       </div>
     );
@@ -301,8 +301,8 @@ export default function Inserieren() {
           <div className="mx-auto w-12 h-12 rounded-full bg-green-100 text-green-700 flex items-center justify-center text-2xl">✓</div>
           <h1 className="text-2xl font-bold tracking-tight">{id ? 'Änderungen gespeichert' : 'Dein Inserat ist online'}</h1>
           <div className="grid grid-cols-2 gap-3">
-            <Link href={`/anzeige/?id=${gespeichert}`} className="h-11 rounded-lg border border-zinc-200 text-sm font-bold flex items-center justify-center hover:border-black">Ansehen</Link>
-            <Link href="/meine-inserate/" className="h-11 rounded-lg bg-black text-white text-sm font-bold flex items-center justify-center hover:bg-zinc-800">Meine Inserate</Link>
+            <Link href={`/anzeige/?id=${gespeichert}`} className="h-11 rounded-lg border border-zinc-200 text-sm font-bold flex items-center justify-center hover:border-marke">Ansehen</Link>
+            <Link href="/meine-inserate/" className="h-11 rounded-lg bg-marke text-white text-sm font-bold flex items-center justify-center hover:bg-marke-dunkel">Meine Inserate</Link>
           </div>
         </div>
       </div>
@@ -337,7 +337,7 @@ export default function Inserieren() {
           </Feld>
           <Feld titel="Beschreibung" breit hinweis="Bitte keine Telefonnummern oder diskriminierenden Formulierungen (AGG).">
             <textarea rows={6} maxLength={5000} value={f.beschreibung} onChange={(e) => setze({ beschreibung: e.target.value })}
-              className="w-full border border-zinc-200 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-black/10 focus:border-black outline-none resize-y" />
+              className="w-full border border-zinc-200 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-marke/15 focus:border-marke outline-none resize-y" />
           </Feld>
         </div>
       </Karte>
@@ -368,7 +368,7 @@ export default function Inserieren() {
           </div>
           <div className="flex flex-col gap-1.5">
             <span className="text-xs font-bold text-zinc-700">An welcher Linie möchtest du wohnen?</span>
-            <div className="border border-zinc-200 rounded-lg px-3 focus-within:border-black">
+            <div className="border border-zinc-200 rounded-lg px-3 focus-within:border-marke">
               <LinienFeld bezug={adresse} ausgewaehlt={wunsch.linien} umkreis={wunsch.umkreis} onUmkreis={(u) => setzeWunsch({ umkreis: u })}
                 onChange={(l) => setzeWunsch({ linien: l.slice(0, MAX_WUNSCH_LINIEN) })} />
             </div>
@@ -407,7 +407,7 @@ export default function Inserieren() {
         </div>
         {miete && (
           <label className="flex items-center gap-2 text-sm">
-            <input type="checkbox" checked={f.wbs_erforderlich} onChange={(e) => setze({ wbs_erforderlich: e.target.checked })} className="w-4 h-4 accent-black" />
+            <input type="checkbox" checked={f.wbs_erforderlich} onChange={(e) => setze({ wbs_erforderlich: e.target.checked })} className="w-4 h-4 accent-marke" />
             Wohnberechtigungsschein (WBS) erforderlich
           </label>
         )}
@@ -435,7 +435,7 @@ export default function Inserieren() {
               const an = f.ausstattung.includes(a.wert);
               return (
                 <button type="button" key={a.wert} onClick={() => setze({ ausstattung: an ? f.ausstattung.filter(x => x !== a.wert) : [...f.ausstattung, a.wert] })}
-                  className={`px-3 py-1.5 rounded-full border text-xs font-semibold transition ${an ? 'border-black bg-black text-white' : 'border-zinc-200 text-zinc-600 hover:border-black'}`}>
+                  className={`px-3 py-1.5 rounded-full border text-xs font-semibold transition ${an ? 'border-marke bg-marke text-white' : 'border-zinc-200 text-zinc-600 hover:border-marke'}`}>
                   {a.name}
                 </button>
               );
@@ -495,7 +495,7 @@ export default function Inserieren() {
             </div>
           ))}
           {f.bilder.length < MAX_BILDER && (
-            <label className="aspect-[4/3] rounded-lg border-2 border-dashed border-zinc-300 flex flex-col items-center justify-center text-xs font-semibold text-zinc-500 cursor-pointer hover:border-black hover:text-black transition">
+            <label className="aspect-[4/3] rounded-lg border-2 border-dashed border-zinc-300 flex flex-col items-center justify-center text-xs font-semibold text-zinc-500 cursor-pointer hover:border-marke hover:text-black transition">
               <span className="text-2xl leading-none">+</span>
               {hochladen > 0 ? 'Lädt hoch…' : 'Fotos hinzufügen'}
               <input type="file" accept="image/jpeg,image/png,image/webp" multiple className="hidden" onChange={(e) => { bilderHochladen(e.target.files); e.target.value = ''; }} />
@@ -526,7 +526,7 @@ export default function Inserieren() {
         {f.dokumente.length < MAX_DOKUMENTE && (
           <div className="flex flex-wrap gap-2">
             {DOKUMENT_ARTEN.map(a => (
-              <label key={a.wert} className="h-10 px-4 rounded-full border border-dashed border-zinc-300 text-sm font-semibold text-zinc-700 flex items-center gap-1.5 cursor-pointer hover:border-black focus-within:ring-2 focus-within:ring-black/20">
+              <label key={a.wert} className="h-10 px-4 rounded-full border border-dashed border-zinc-300 text-sm font-semibold text-zinc-700 flex items-center gap-1.5 cursor-pointer hover:border-marke focus-within:ring-2 focus-within:ring-black/20">
                 <span aria-hidden="true">+</span> {a.name} (PDF)
                 <input type="file" accept="application/pdf,.pdf" multiple aria-label={`${a.name} als PDF hochladen`} className="sr-only" onChange={(e) => { dokumenteHochladen(e.target.files, a.wert); e.target.value = ''; }} />
               </label>
@@ -548,7 +548,7 @@ export default function Inserieren() {
           ))}
           {f.links.length < MAX_LINKS && (
             <button type="button" onClick={() => setze({ links: [...f.links, { titel: '', url: '' }] })}
-              className="self-start h-10 px-4 rounded-full border border-dashed border-zinc-300 text-sm font-semibold text-zinc-700 hover:border-black">
+              className="self-start h-10 px-4 rounded-full border border-dashed border-zinc-300 text-sm font-semibold text-zinc-700 hover:border-marke">
               <span aria-hidden="true">+</span> Link hinzufügen
             </button>
           )}
@@ -567,7 +567,7 @@ export default function Inserieren() {
       <div className="sticky bottom-0 -mx-4 px-4 py-3 bg-zinc-50/90 backdrop-blur border-t border-zinc-200 flex items-center justify-end gap-3">
         <Link href="/meine-inserate/" className="h-11 px-4 rounded-lg text-sm font-semibold text-zinc-600 hover:bg-zinc-100 flex items-center">Abbrechen</Link>
         <p className="text-[11px] text-zinc-500">Mit dem Veröffentlichen bestätigst du, dass dein Inserat unseren <Link href="/nutzungsbedingungen/" target="_blank" className="underline underline-offset-2">Nutzungsbedingungen</Link> entspricht.</p>
-        <button type="submit" disabled={laedt || hochladen > 0} className="h-11 px-6 rounded-lg bg-black text-white text-sm font-bold hover:bg-zinc-800 disabled:opacity-50">
+        <button type="submit" disabled={laedt || hochladen > 0} className="h-11 px-6 rounded-lg bg-marke text-white text-sm font-bold hover:bg-marke-dunkel disabled:opacity-50">
           {laedt ? 'Wird gespeichert…' : id ? 'Änderungen speichern' : 'Inserat veröffentlichen'}
         </button>
       </div>

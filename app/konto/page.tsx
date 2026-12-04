@@ -10,7 +10,7 @@ import { BOTSCHUTZ_FEHLER } from '../../lib/botschutz';
 
 type Modus = 'anmelden' | 'registrieren' | 'vergessen' | 'neues_passwort';
 
-const feld = "w-full h-11 border border-zinc-200 rounded-lg px-3 text-sm bg-white focus:ring-2 focus:ring-black/10 focus:border-black outline-none";
+const feld = "w-full h-11 border border-zinc-200 rounded-lg px-3 text-sm bg-white focus:ring-2 focus:ring-marke/15 focus:border-marke outline-none";
 
 export default function Konto() {
   const nutzer = useNutzer();
@@ -76,8 +76,8 @@ export default function Konto() {
         <p className="text-sm text-zinc-600">Angemeldet als <strong className="text-zinc-900">{nutzer.email}</strong></p>
         {hinweis && <p className="text-sm text-green-700 bg-green-50 rounded-lg px-3 py-2">{hinweis}</p>}
         <div className="grid sm:grid-cols-2 gap-3 mt-2">
-          <Link href="/meine-inserate/" className="h-11 rounded-lg border border-zinc-200 flex items-center justify-center text-sm font-bold hover:border-black">Meine Inserate</Link>
-          <Link href="/inserieren/" className="h-11 rounded-lg bg-black text-white flex items-center justify-center text-sm font-bold hover:bg-zinc-800">Neues Inserat</Link>
+          <Link href="/meine-inserate/" className="h-11 rounded-lg border border-zinc-200 flex items-center justify-center text-sm font-bold hover:border-marke">Meine Inserate</Link>
+          <Link href="/inserieren/" className="h-11 rounded-lg bg-marke text-white flex items-center justify-center text-sm font-bold hover:bg-marke-dunkel">Neues Inserat</Link>
         </div>
         <div className="flex gap-4 mt-4 text-sm">
           <button onClick={() => setModus('neues_passwort')} className="text-zinc-600 underline underline-offset-2 hover:text-black">Passwort ändern</button>
@@ -119,14 +119,14 @@ export default function Konto() {
         )}
         {modus === 'registrieren' && (
           <label className="flex items-start gap-2 text-sm text-zinc-600">
-            <input type="checkbox" required checked={zustimmung} onChange={(e) => setZustimmung(e.target.checked)} className="mt-1 accent-black" />
+            <input type="checkbox" required checked={zustimmung} onChange={(e) => setZustimmung(e.target.checked)} className="mt-1 accent-marke" />
             <span>Ich akzeptiere die <Link href="/nutzungsbedingungen/" target="_blank" className="underline underline-offset-2">Nutzungsbedingungen</Link>.</span>
           </label>
         )}
         {modus === 'registrieren' && <BotSchutz ref={botschutzFeld} />}
         {fehler && <p className="text-sm text-red-600">{fehler}</p>}
         {hinweis && <p className="text-sm text-green-700 bg-green-50 rounded-lg px-3 py-2">{hinweis}</p>}
-        <button type="submit" disabled={laedt} className="h-11 rounded-lg bg-black text-white text-sm font-bold hover:bg-zinc-800 disabled:opacity-50 mt-1">
+        <button type="submit" disabled={laedt} className="h-11 rounded-lg bg-marke text-white text-sm font-bold hover:bg-marke-dunkel disabled:opacity-50 mt-1">
           {laedt ? 'Einen Moment…' : { anmelden: 'Anmelden', registrieren: 'Konto erstellen', vergessen: 'Link senden', neues_passwort: 'Passwort speichern' }[modus]}
         </button>
       </form>

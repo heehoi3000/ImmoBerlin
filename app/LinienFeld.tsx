@@ -34,8 +34,8 @@ export default function LinienFeld({ bezug, ort = null, ausgewaehlt, onChange, u
         {ausgewaehlt.map(l => (
           <button key={l.linie_id} type="button" onClick={() => onChange(ausgewaehlt.filter(x => x.linie_id !== l.linie_id))}
             title={`${LINIENTYPEN[l.typ] || l.typ} · ${l.endpunkte ?? l.betreiber}`}
-            className="h-8 pl-2.5 pr-2 rounded-lg bg-zinc-900 text-white text-sm font-bold flex items-center gap-1.5 hover:bg-black">
-            {l.nummer}<span aria-hidden="true" className="text-white/70 font-normal">×</span><span className="sr-only">entfernen</span>
+            className="h-8 pl-2.5 pr-2 rounded-lg bg-marke text-white text-sm font-bold flex items-center gap-1.5 hover:bg-marke-dunkel">
+            {l.nummer}<span aria-hidden="true" className="text-white/90 font-normal">×</span><span className="sr-only">entfernen</span>
           </button>
         ))}
         <input
@@ -64,7 +64,7 @@ export default function LinienFeld({ bezug, ort = null, ausgewaehlt, onChange, u
       {ausgewaehlt.length > 0 && (
         <select value={UMKREISE_M.includes(Number(umkreis)) ? umkreis : '600'} onChange={(e) => onUmkreis(e.target.value)}
           aria-label="Maximale Entfernung zur Haltestelle"
-          className="shrink-0 h-9 rounded-lg bg-zinc-100 px-2 text-sm font-semibold outline-none focus:ring-2 focus:ring-black">
+          className="shrink-0 h-9 rounded-lg bg-zinc-100 px-2 text-sm font-semibold outline-none focus:ring-2 focus:ring-marke">
           {UMKREISE_M.map(m => <option key={m} value={m}>bis {m < 1000 ? `${m} m` : `${(m / 1000).toLocaleString('de-DE')} km`}</option>)}
         </select>
       )}

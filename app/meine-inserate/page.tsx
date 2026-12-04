@@ -53,7 +53,7 @@ export default function MeineInserate() {
         <div className="max-w-md w-full bg-white border border-zinc-200 rounded-2xl p-8 text-center flex flex-col gap-4">
           <h1 className="text-2xl font-bold tracking-tight">Meine Inserate</h1>
           <p className="text-sm text-zinc-600">Melde dich an, um deine Inserate zu sehen und zu verwalten.</p>
-          <Link href="/konto/?weiter=/meine-inserate/" className="h-11 rounded-lg bg-black text-white text-sm font-bold flex items-center justify-center">Anmelden</Link>
+          <Link href="/konto/?weiter=/meine-inserate/" className="h-11 rounded-lg bg-marke text-white text-sm font-bold flex items-center justify-center">Anmelden</Link>
         </div>
       </div>
     );
@@ -66,7 +66,7 @@ export default function MeineInserate() {
           <h1 className="text-3xl font-bold tracking-tight">Meine Inserate</h1>
           <p className="text-sm text-zinc-500 mt-1">{inserate ? `${inserate.length} ${inserate.length === 1 ? 'Inserat' : 'Inserate'}` : 'Wird geladen…'}</p>
         </div>
-        <Link href="/inserieren/" className="h-10 px-4 rounded-full bg-black text-white text-sm font-bold flex items-center hover:bg-zinc-800">+ Neues Inserat</Link>
+        <Link href="/inserieren/" className="h-10 px-4 rounded-full bg-marke text-white text-sm font-bold flex items-center hover:bg-marke-dunkel">+ Neues Inserat</Link>
       </div>
       {fehler && <p className="text-sm text-red-600">Deine Inserate konnten nicht geladen werden.</p>}
       {inserate?.length === 0 && (
@@ -81,7 +81,7 @@ export default function MeineInserate() {
             <div key={a.id} className="bg-white border border-zinc-200 rounded-2xl p-3 flex flex-col sm:flex-row gap-4">
               <div className="w-full sm:w-40 aspect-[4/3] rounded-xl overflow-hidden bg-zinc-100 shrink-0">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                {a.bilder?.[0] ? <img src={fotoUrl(a.bilder[0], 'klein')} onError={fotoFallback(a.bilder[0])} alt="" className="w-full h-full object-cover" /> : <div className="w-full h-full flex items-center justify-center text-3xl">🏠</div>}
+                {a.bilder?.[0] ? <img src={fotoUrl(a.bilder[0], 'klein')} onError={fotoFallback(a.bilder[0])} alt="" className="w-full h-full object-cover" /> : <div className="w-full h-full flex items-center justify-center text-marke"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-5h4v5" /></svg></div>}
               </div>
               <div className="flex-1 min-w-0 flex flex-col gap-1">
                 <div className="flex items-center gap-2">
@@ -95,10 +95,10 @@ export default function MeineInserate() {
                 {a.status === 'gesperrt' && <Sperrhinweis a={a} onEinspruch={(text) => setInserate(liste => liste!.map(x => x.id === a.id ? { ...x, einspruch: text, einspruch_am: new Date().toISOString() } : x))} />}
               </div>
               <div className="flex sm:flex-col gap-2 sm:w-36 shrink-0 text-sm font-semibold">
-                <Link href={`/anzeige/?id=${a.id}`} className="flex-1 h-9 rounded-lg border border-zinc-200 flex items-center justify-center hover:border-black">Ansehen</Link>
-                {a.status !== 'gesperrt' && <Link href={`/inserieren/?id=${a.id}`} className="flex-1 h-9 rounded-lg border border-zinc-200 flex items-center justify-center hover:border-black">Bearbeiten</Link>}
-                {a.status === 'aktiv' && <button onClick={() => status(a, 'pausiert')} className="flex-1 h-9 rounded-lg border border-zinc-200 hover:border-black">Pausieren</button>}
-                {a.status === 'pausiert' && <button onClick={() => status(a, 'aktiv')} className="flex-1 h-9 rounded-lg border border-zinc-200 hover:border-black">Online stellen</button>}
+                <Link href={`/anzeige/?id=${a.id}`} className="flex-1 h-9 rounded-lg border border-zinc-200 flex items-center justify-center hover:border-marke">Ansehen</Link>
+                {a.status !== 'gesperrt' && <Link href={`/inserieren/?id=${a.id}`} className="flex-1 h-9 rounded-lg border border-zinc-200 flex items-center justify-center hover:border-marke">Bearbeiten</Link>}
+                {a.status === 'aktiv' && <button onClick={() => status(a, 'pausiert')} className="flex-1 h-9 rounded-lg border border-zinc-200 hover:border-marke">Pausieren</button>}
+                {a.status === 'pausiert' && <button onClick={() => status(a, 'aktiv')} className="flex-1 h-9 rounded-lg border border-zinc-200 hover:border-marke">Online stellen</button>}
                 <button onClick={() => loeschen(a)} className="flex-1 h-9 rounded-lg text-red-700 hover:bg-red-50">Löschen</button>
               </div>
             </div>

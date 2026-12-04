@@ -39,7 +39,7 @@ export default function OepnvNaehe({ stationen, auswahl, onAuswahl, fehler, gewa
           {stationen.map((s, i) => (
             <li key={`${s.name}-${i}`}>
               <button type="button" onClick={() => onAuswahl(i)} aria-pressed={stationen.length > 1 ? i === auswahl : undefined}
-                className={`w-full text-left rounded-xl border p-3 transition ${i === auswahl ? 'border-black bg-zinc-50' : 'border-zinc-200 hover:border-zinc-400'}`}>
+                className={`w-full text-left rounded-xl border p-3 transition ${i === auswahl ? 'border-marke bg-marke-hell/40' : 'border-zinc-200 hover:border-zinc-400'}`}>
                 <span className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
                   <span className="font-semibold text-sm">
                     {i === 0 && <span className="sr-only">Nächste Haltestelle: </span>}
@@ -54,7 +54,7 @@ export default function OepnvNaehe({ stationen, auswahl, onAuswahl, fehler, gewa
                     const gewaehlt = gewaehlteLinien?.includes(l.linie_id);
                     return (
                       <span key={l.linie_id} className={`inline-flex items-center gap-1 rounded-full pl-1 pr-2 py-0.5 text-xs ${gewaehlt ? 'bg-blue-50 ring-2 ring-blue-700' : 'bg-zinc-100'}`} title={`${LINIENTYPEN[l.typ] ?? l.typ}${l.endpunkte ? `: ${endpunkteKurz(l.endpunkte)}` : ''}`}>
-                        <span className={`rounded-full px-1.5 font-bold ${ersatz ? 'bg-white border border-dashed border-zinc-500 text-zinc-800' : 'bg-black text-white'}`}>{l.nummer}</span>
+                        <span className={`rounded-full px-1.5 font-bold ${ersatz ? 'bg-white border border-dashed border-zinc-500 text-zinc-800' : 'bg-marke text-white'}`}>{l.nummer}</span>
                         {gewaehlt && <span className="sr-only">(deine gewählte Linie)</span>}
                         {ersatz && <span className="text-zinc-600">Ersatzverkehr</span>}
                         {takt && <span className="text-zinc-600">{takt}</span>}

@@ -48,9 +48,9 @@ export function AnzeigeKachel({ a, n, aktiv, onHover, kompakt, linienIds }: {
   const ort = [a.bezirk, a.ort].filter(Boolean).join(', ') || a.adresse;
   return (
     <div id={`kachel-${a.id}`} onMouseEnter={() => onHover?.(a.id)} onMouseLeave={() => onHover?.(null)}
-      className={`group relative flex ${kompakt ? 'flex-row gap-3' : 'flex-col gap-3'} rounded-2xl transition ${aktiv ? 'ring-2 ring-black ring-offset-4 ring-offset-zinc-50' : ''}`}>
+      className={`group relative flex ${kompakt ? 'flex-row gap-3' : 'flex-col gap-3'} rounded-2xl transition ${aktiv ? 'ring-2 ring-marke ring-offset-4 ring-offset-zinc-50' : ''}`}>
       {/* Foto verlinkt doppelt zum Titel darunter; für Tastatur und Bildschirmleser reicht der Titel-Link */}
-      <Link href={link} tabIndex={-1} aria-hidden="true" className={`relative block overflow-hidden rounded-2xl bg-zinc-100 shrink-0 ${kompakt ? 'w-32 h-28' : 'aspect-[16/10] sm:aspect-[4/3]'}`}>
+      <Link href={link} tabIndex={-1} aria-hidden="true" className={`relative block overflow-hidden rounded-[22px] bg-zinc-100 shrink-0 ${kompakt ? 'w-32 h-28' : 'aspect-[16/10] sm:aspect-[4/3]'}`}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         {a.bilder?.[0] ? <img src={fotoUrl(a.bilder[0], 'klein')} onError={fotoFallback(a.bilder[0])} alt="" loading="lazy" className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500" /> : <KeinFoto id={a.id} />}
         {!kompakt && (
@@ -68,13 +68,13 @@ export function AnzeigeKachel({ a, n, aktiv, onHover, kompakt, linienIds }: {
         {neu(a.erstellt_am) && <span className="sr-only">Neu:</span>}
         {a.transaktions_typ === 'tauschen' && !kompakt && <span className="sr-only">Tausch:</span>}
         <div className="flex items-baseline gap-2">
-          <span className="text-lg font-extrabold tracking-tight">{euro.format(Number(miete && a.warmmiete ? a.warmmiete : a.preis))}</span>
+          <span className="font-titel text-xl font-bold text-marke">{euro.format(Number(miete && a.warmmiete ? a.warmmiete : a.preis))}</span>
           <span className="text-xs text-zinc-500">{miete ? (a.warmmiete ? 'warm' : 'kalt') : 'Kaufpreis'}</span>
           {a.transaktions_typ === 'tauschen' && kompakt && <span className="text-[11px] font-bold text-violet-700">Tausch</span>}
         </div>
         <p className="text-sm text-zinc-800">{fakten.join(' · ')}</p>
         <p className="text-sm text-zinc-500 truncate">{ort}</p>
-        {n && <p className="text-xs font-semibold text-blue-700 mt-0.5 truncate">{n.linie} · {n.distanz_m} m bis {haltestelleKurz(n.haltestelle)}</p>}
+        {n && <p className="text-xs font-bold text-marke mt-0.5 truncate">{n.linie} · {n.distanz_m} m bis {haltestelleKurz(n.haltestelle)}</p>}
         {!kompakt && <p className="text-xs text-zinc-500 truncate mt-0.5">{a.titel}</p>}
       </Link>
     </div>

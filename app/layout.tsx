@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
-import { Fredoka, Nunito } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import Rahmen from "./Rahmen";
 import { BESCHREIBUNG, SEITEN_NAME, SEITEN_URL, vorschau } from "../lib/seite";
 import { BASIS } from "../lib/basis";
 
-// Schriften werden beim Bauen heruntergeladen und von unserer Seite ausgeliefert, nicht von Google
-const nunito = Nunito({ subsets: ["latin"], variable: "--font-text" });
-const fredoka = Fredoka({ subsets: ["latin"], weight: ["500", "600", "700"], variable: "--font-titelschrift" });
+// Schriften liegen in app/schriften und werden von unserer Seite ausgeliefert, nicht von Google
+const nunito = localFont({ src: "./schriften/nunito-latin.woff2", weight: "400 800", variable: "--font-text", display: "swap" });
+const fredoka = localFont({ src: "./schriften/fredoka-latin.woff2", weight: "500 700", variable: "--font-titelschrift", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(`${SEITEN_URL}/`),

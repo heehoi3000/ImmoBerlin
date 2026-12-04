@@ -22,8 +22,11 @@
   --color-zinc-100: #EDF3EF;
 }
 
-/* Überschriften in der runden Titelschrift */
-h1, h2, h3, .font-titel { font-family: var(--font-titel); letter-spacing: -0.01em; }
+/* Überschriften in der runden Titelschrift, in mittlerer Stärke (500). Die runde Schrift wirkt fett
+   deutlich schwerer als die frühere Outfit; die Regel steht außerhalb der Tailwind-Ebenen und gilt daher
+   auch dort, wo im Code noch font-bold oder font-extrabold steht. */
+h1, h2, h3 { font-family: var(--font-titel); letter-spacing: -0.005em; font-weight: 500; }
+.font-titel { font-family: var(--font-titel); letter-spacing: -0.005em; }
 
 /* Symbole der Grundversorgung auf der Karte der Inseratsseite */
 .ort-symbol {

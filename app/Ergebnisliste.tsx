@@ -68,7 +68,7 @@ export function AnzeigeKachel({ a, n, aktiv, onHover, kompakt, linienIds }: {
         {neu(a.erstellt_am) && <span className="sr-only">Neu:</span>}
         {a.transaktions_typ === 'tauschen' && !kompakt && <span className="sr-only">Tausch:</span>}
         <div className="flex items-baseline gap-2">
-          <span className="font-titel text-xl font-bold text-marke">{euro.format(Number(miete && a.warmmiete ? a.warmmiete : a.preis))}</span>
+          <span className="font-titel text-lg font-medium text-marke">{euro.format(Number(miete && a.warmmiete ? a.warmmiete : a.preis))}</span>
           <span className="text-xs text-zinc-500">{miete ? (a.warmmiete ? 'warm' : 'kalt') : 'Kaufpreis'}</span>
           {a.transaktions_typ === 'tauschen' && kompakt && <span className="text-[11px] font-bold text-violet-700">Tausch</span>}
         </div>

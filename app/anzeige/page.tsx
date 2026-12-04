@@ -127,7 +127,7 @@ export default function AnzeigeSeite() {
       <div className="p-16 text-center flex flex-col gap-3 items-center">
         <h1 className="text-2xl font-bold">Inserat nicht gefunden</h1>
         <p className="text-sm text-zinc-500">Vielleicht wurde es gelöscht oder pausiert.</p>
-        <Link href="/suche/" className="h-10 px-5 rounded-lg bg-black text-white text-sm font-bold flex items-center">Zur Suche</Link>
+        <Link href="/suche/" className="h-10 px-5 rounded-lg bg-marke text-white text-sm font-bold flex items-center">Zur Suche</Link>
       </div>
     );
   }
@@ -274,10 +274,10 @@ export default function AnzeigeSeite() {
 
         <aside className="lg:sticky lg:top-24 flex flex-col gap-3">
           <div className="bg-white border border-zinc-200 rounded-2xl p-5 flex flex-col gap-3">
-            <button onClick={() => umschalten(a.id)} className={`h-11 rounded-lg border text-sm font-bold transition ${gemerkt(a.id) ? 'border-red-700 text-red-700 bg-red-50' : 'border-zinc-200 hover:border-black'}`}>
+            <button onClick={() => umschalten(a.id)} className={`h-11 rounded-lg border text-sm font-bold transition ${gemerkt(a.id) ? 'border-red-700 text-red-700 bg-red-50' : 'border-zinc-200 hover:border-marke'}`}>
               {gemerkt(a.id) ? '♥ Gemerkt' : '♡ Merken'}
             </button>
-            {eigenes && <Link href={`/inserieren/?id=${a.id}`} className="h-11 rounded-lg bg-black text-white text-sm font-bold flex items-center justify-center">Inserat bearbeiten</Link>}
+            {eigenes && <Link href={`/inserieren/?id=${a.id}`} className="h-11 rounded-lg bg-marke text-white text-sm font-bold flex items-center justify-center">Inserat bearbeiten</Link>}
             <p className="text-[11px] text-zinc-500">Inseriert am {new Date(a.erstellt_am).toLocaleDateString('de-DE')}</p>
           </div>
           {!eigenes && (

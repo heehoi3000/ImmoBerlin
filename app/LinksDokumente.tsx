@@ -9,7 +9,7 @@ function Eintrag({ href, symbol, titel, unter }: { href: string; symbol: React.R
   return (
     <li>
       <a href={href} target="_blank" rel="noopener noreferrer nofollow ugc"
-        className="flex items-center gap-3 p-3 rounded-xl border border-zinc-200 hover:border-black transition">
+        className="flex items-center gap-3 p-3 rounded-xl border border-zinc-200 hover:border-marke transition">
         <span className="w-10 h-10 shrink-0 rounded-lg bg-zinc-100 text-zinc-700 flex items-center justify-center">{symbol}</span>
         <span className="min-w-0">
           <span className="block text-sm font-semibold truncate">{titel}</span>

@@ -26,7 +26,7 @@ export default function Grundversorgung({ orte, fehler, sichtbar, onUmschalten }
                   <button type="button" disabled={!anzahl} aria-pressed={anzahl ? an : undefined} onClick={() => onUmschalten(art)}
                     title={anzahl ? `${anzahl} ${anzahl === 1 ? 'Ort' : 'Orte'} im Umkreis` : `Nicht im Umkreis von ${UMKREIS_TEXT}`}
                     className={`flex items-center gap-2 h-9 px-3.5 rounded-full border text-sm font-semibold transition
-                      ${an ? 'border-black bg-black text-white' : 'border-zinc-300 text-zinc-800 hover:border-black'}
+                      ${an ? 'border-marke bg-marke text-white' : 'border-zinc-300 text-zinc-800 hover:border-marke'}
                       disabled:border-dashed disabled:border-zinc-300 disabled:text-zinc-500 disabled:hover:border-zinc-200 disabled:cursor-default`}>
                     <span className="shrink-0" dangerouslySetInnerHTML={{ __html: symbolSvg(art, 16) }} />
                     {name}

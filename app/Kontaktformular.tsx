@@ -7,7 +7,7 @@ import { useNutzer } from '../lib/konto';
 import BotSchutz, { BotSchutzGriff } from './BotSchutz';
 import { ALTCHA_KOPF, BOTSCHUTZ_FEHLER, istBotSchutzFehler } from '../lib/botschutz';
 
-const feld = 'w-full border border-zinc-200 rounded-lg px-3 text-sm focus:ring-2 focus:ring-black/10 focus:border-black outline-none';
+const feld = 'w-full border border-zinc-200 rounded-lg px-3 text-sm focus:ring-2 focus:ring-marke/15 focus:border-marke outline-none';
 
 function fehlerText(nachricht: string) {
   if (istBotSchutzFehler(nachricht)) return BOTSCHUTZ_FEHLER;
@@ -71,7 +71,7 @@ export default function Kontaktformular({ anzeigeId, titel, kontaktierbar }: { a
       <input tabIndex={-1} autoComplete="off" aria-hidden="true" value={falle} onChange={(e) => setFalle(e.target.value)} className="absolute -left-[9999px] w-px h-px opacity-0" name="website" />
       <BotSchutz ref={botschutz} />
       {fehler && <p role="alert" className="text-xs text-red-600">{fehler}</p>}
-      <button type="submit" disabled={zustand === 'sendet'} className="h-11 rounded-lg bg-black text-white text-sm font-bold hover:bg-zinc-800 disabled:opacity-50">
+      <button type="submit" disabled={zustand === 'sendet'} className="h-11 rounded-lg bg-marke text-white text-sm font-bold hover:bg-marke-dunkel disabled:opacity-50">
         {zustand === 'sendet' ? 'Wird gesendet…' : 'Anfrage senden'}
       </button>
       <p className="text-[11px] text-zinc-500">Wir geben deinen Namen, deine E-Mail, die Telefonnummer und die Nachricht nur an diesen Anbieter weiter, damit er dir antworten kann. Mehr dazu in der <Link href="/datenschutz/" className="underline underline-offset-2">Datenschutzerklärung</Link>.</p>

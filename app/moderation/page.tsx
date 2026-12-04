@@ -21,7 +21,7 @@ interface Gesperrt {
 
 const ARTEN: Record<string, string> = { fehler: 'Fehler', inserat: 'Inserat', sonstiges: 'Sonstiges' };
 const datum = (s: string | null) => s ? new Date(s).toLocaleString('de-DE', { dateStyle: 'medium', timeStyle: 'short' }) : '';
-const knopf = 'h-9 px-3 rounded-lg border border-zinc-200 text-sm font-semibold hover:border-black disabled:opacity-50';
+const knopf = 'h-9 px-3 rounded-lg border border-zinc-200 text-sm font-semibold hover:border-marke disabled:opacity-50';
 
 export default function Moderation() {
   const nutzer = useNutzer();
@@ -61,7 +61,7 @@ export default function Moderation() {
         <div className="max-w-md w-full bg-white border border-zinc-200 rounded-2xl p-8 text-center flex flex-col gap-3">
           <h1 className="text-2xl font-bold tracking-tight">Moderation</h1>
           <p className="text-sm text-zinc-600">Diese Seite ist nur für das IMMOBIL-Team.</p>
-          {!nutzer && <Link href="/konto/?weiter=/moderation/" className="h-11 rounded-lg bg-black text-white text-sm font-bold flex items-center justify-center">Anmelden</Link>}
+          {!nutzer && <Link href="/konto/?weiter=/moderation/" className="h-11 rounded-lg bg-marke text-white text-sm font-bold flex items-center justify-center">Anmelden</Link>}
         </div>
       </div>
     );
@@ -158,7 +158,7 @@ function GesperrtKarte({ g, rpc }: { g: Gesperrt; rpc: (name: string, args: Reco
       )}
       {einspruchOffen && (
         <textarea rows={3} maxLength={2000} value={antwort} onChange={(e) => setAntwort(e.target.value)} placeholder="Begründung, falls du den Einspruch ablehnst"
-          className="border border-zinc-200 rounded-lg px-3 py-2 text-sm resize-y focus:ring-2 focus:ring-black/10 focus:border-black outline-none" />
+          className="border border-zinc-200 rounded-lg px-3 py-2 text-sm resize-y focus:ring-2 focus:ring-marke/15 focus:border-marke outline-none" />
       )}
       <div className="flex flex-wrap gap-2 mt-1">
         <button disabled={laedt} onClick={() => ausfuehren('inserat_freigeben', { p_id: g.id })} className={knopf}>Freigeben</button>

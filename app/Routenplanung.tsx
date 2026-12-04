@@ -23,11 +23,11 @@ export default function Routenplanung({ lat, lon }: { lat: number; lon: number }
       <p className="text-xs text-zinc-500 mt-0.5">Von der Wohnung zu deinem Ziel, zum Beispiel Arbeit, Uni oder Schule.</p>
       <label htmlFor="route-ziel" className="block text-sm font-semibold mt-3">Ziel</label>
       <input id="route-ziel" type="text" value={ziel} onChange={e => setZiel(e.target.value)} autoComplete="street-address"
-        placeholder="Adresse oder Ort" className="mt-1 w-full h-10 px-3 rounded-lg border border-zinc-300 text-sm focus:border-black outline-none" />
+        placeholder="Adresse oder Ort" className="mt-1 w-full h-10 px-3 rounded-lg border border-zinc-300 text-sm focus:border-marke outline-none" />
       <div className="mt-3 flex flex-wrap gap-2">
         {ARTEN.map(({ modus, name }) => (
           <a key={modus} href={routenLink(lat, lon, ziel, modus)} target="_blank" rel="noopener noreferrer"
-            className="inline-flex items-center h-9 px-4 rounded-full border border-zinc-300 text-sm font-semibold hover:border-black">
+            className="inline-flex items-center h-9 px-4 rounded-full border border-zinc-300 text-sm font-semibold hover:border-marke">
             {name}<span className="sr-only"> (öffnet Google Maps in neuem Fenster)</span>
           </a>
         ))}

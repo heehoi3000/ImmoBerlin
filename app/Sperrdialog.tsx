@@ -39,7 +39,7 @@ export default function Sperrdialog({ anzeigeId, titel, onFertig, onAbbrechen }:
           <span className="text-xs font-bold text-zinc-700">Begründung für den Inserenten</span>
           <textarea required minLength={10} maxLength={2000} rows={5} value={grund} onChange={(e) => setGrund(e.target.value)}
             placeholder="Welche Angaben oder Inhalte sind das Problem? Zum Beispiel: Die Fotos stammen aus einem anderen Inserat."
-            className="border border-zinc-200 rounded-lg px-3 py-2 text-sm resize-y focus:ring-2 focus:ring-black/10 focus:border-black outline-none" />
+            className="border border-zinc-200 rounded-lg px-3 py-2 text-sm resize-y focus:ring-2 focus:ring-marke/15 focus:border-marke outline-none" />
           <span className="text-[11px] text-zinc-500">Der Inserent sieht diesen Text. Nenne die konkreten Tatsachen, damit er die Entscheidung nachvollziehen und Einspruch einlegen kann.</span>
         </label>
         {fehler && <p className="text-sm text-red-600">{fehler}</p>}

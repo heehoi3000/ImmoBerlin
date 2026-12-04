@@ -39,7 +39,7 @@ function Umschalter<T extends string>({ werte, wert, onChange }: { werte: { wert
 
 function FilterKnopf({ titel, wert, aktiv, offen, onClick }: { titel: string; wert?: string; aktiv: boolean; offen: boolean; onClick: () => void }) {
   return (
-    <button onClick={onClick} aria-expanded={offen} aria-controls={offen ? 'filter-bereich' : undefined} className={`flex shrink-0 items-center gap-1.5 h-9 px-3.5 rounded-full border text-[13px] font-semibold transition-all whitespace-nowrap ${aktiv ? 'border-zinc-900 bg-zinc-900 text-white' : offen ? 'border-zinc-900 bg-white text-black' : 'border-zinc-200 bg-white text-zinc-700 hover:border-zinc-400'}`}>
+    <button onClick={onClick} aria-expanded={offen} aria-controls={offen ? 'filter-bereich' : undefined} className={`flex shrink-0 items-center gap-1.5 h-9 px-3.5 rounded-full border text-[13px] font-semibold transition-all whitespace-nowrap ${aktiv ? 'border-marke bg-marke text-white' : offen ? 'border-marke bg-white text-marke' : 'border-zinc-200 bg-white text-zinc-700 hover:border-zinc-400'}`}>
       <span className="max-w-[220px] truncate">{titel}{wert ? `: ${wert}` : ''}</span>
       <svg aria-hidden="true" className={`w-3.5 h-3.5 transition-transform ${offen ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M19 9l-7 7-7-7" /></svg>
     </button>
@@ -56,7 +56,7 @@ function Abschnitt({ titel, children }: { titel: string; children: ReactNode }) 
 }
 
 function VonBis({ name, min, max, onMin, onMax, einheit }: { name: string; min: string; max: string; onMin: (v: string) => void; onMax: (v: string) => void; einheit?: string }) {
-  const feld = "flex-1 w-full min-w-0 h-10 bg-white border border-zinc-200 rounded-xl px-3 text-sm font-medium focus:ring-2 focus:ring-black/10 focus:border-zinc-900 outline-none placeholder:text-zinc-500";
+  const feld = "flex-1 w-full min-w-0 h-10 bg-white border border-zinc-200 rounded-xl px-3 text-sm font-medium focus:ring-2 focus:ring-marke/15 focus:border-marke outline-none placeholder:text-zinc-500";
   return (
     <div className="flex gap-1.5 w-full items-center">
       <input type="number" placeholder="von" aria-label={`${name} von`} value={min} onChange={(e) => onMin(e.target.value)} className={feld} />
@@ -69,7 +69,7 @@ function VonBis({ name, min, max, onMin, onMax, einheit }: { name: string; min: 
 
 function Chip({ aktiv, onClick, children }: { aktiv: boolean; onClick: () => void; children: ReactNode }) {
   return (
-    <button onClick={onClick} aria-pressed={aktiv} className={`px-3 py-1.5 rounded-full border text-xs font-semibold transition-all ${aktiv ? 'border-zinc-900 bg-zinc-900 text-white' : 'border-zinc-200 bg-white text-zinc-600 hover:border-zinc-400 hover:text-black'}`}>
+    <button onClick={onClick} aria-pressed={aktiv} className={`px-3 py-1.5 rounded-full border text-xs font-semibold transition-all ${aktiv ? 'border-marke bg-marke text-white' : 'border-zinc-200 bg-white text-zinc-600 hover:border-zinc-400 hover:text-black'}`}>
       {children}
     </button>
   );
@@ -204,7 +204,7 @@ export default function Suche() {
       <div ref={leiste} className="sticky top-16 z-[900] bg-white border-b border-zinc-200">
         <div className="px-4 lg:px-6 py-3 flex flex-col gap-2.5">
           <div className="flex items-center gap-2">
-            <div className="flex flex-1 min-w-0 max-w-3xl items-center gap-1 h-12 pl-4 pr-1.5 bg-white border border-zinc-200 rounded-full shadow-[0_2px_12px_rgba(0,0,0,0.06)] focus-within:border-zinc-900 transition">
+            <div className="flex flex-1 min-w-0 max-w-3xl items-center gap-1 h-12 pl-4 pr-1.5 bg-white border border-zinc-200 rounded-full shadow-[0_2px_12px_rgba(0,0,0,0.06)] focus-within:border-marke transition">
               <svg className="w-4 h-4 text-zinc-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
               <div className="flex-1 min-w-0 [&_input]:border-0 [&_input]:focus:ring-0 [&_input]:h-10 [&_input]:bg-transparent [&_input]:text-[15px]">
                 <Ortssuche ort={filter.ort} onChange={(o) => setze({ ort: o, bezirke: [] })} />
@@ -214,7 +214,7 @@ export default function Suche() {
                 className="hidden sm:block h-9 border-l border-zinc-200 pl-3 pr-1 text-[13px] font-semibold bg-transparent outline-none disabled:text-zinc-300">
                 {UMKREISE_KM.map(km => <option key={km} value={km}>{km === 0 ? 'Nur Ort' : `+ ${km} km`}</option>)}
               </select>
-              <button onClick={() => suchen()} aria-label="Suchen" className="shrink-0 h-9 px-4 sm:px-5 rounded-full bg-zinc-900 text-white text-sm font-semibold hover:bg-black transition">
+              <button onClick={() => suchen()} aria-label="Suchen" className="shrink-0 h-9 px-4 sm:px-5 rounded-full bg-marke text-white text-sm font-semibold hover:bg-marke-dunkel transition">
                 Suchen
               </button>
             </div>
@@ -303,7 +303,7 @@ export default function Suche() {
                     )}
                     <Abschnitt titel="Bezugsfrei bis">
                       <input type="date" aria-label="Bezugsfrei bis" value={filter.bezugsfreiBis} onChange={(e) => setze({ bezugsfreiBis: e.target.value })}
-                        className="w-full h-10 bg-white border border-zinc-200 rounded-xl px-3 text-sm font-medium focus:ring-1 focus:ring-black outline-none" />
+                        className="w-full h-10 bg-white border border-zinc-200 rounded-xl px-3 text-sm font-medium focus:ring-1 focus:ring-marke outline-none" />
                     </Abschnitt>
                     <Abschnitt titel="Energieeffizienz mindestens">
                       <select aria-label="Energieeffizienz mindestens" value={filter.energieMindestens} onChange={(e) => setze({ energieMindestens: e.target.value })}
@@ -332,7 +332,7 @@ export default function Suche() {
                 </div>
               )}
               <div className="flex justify-end">
-                <button onClick={() => suchen()} className="h-10 px-5 bg-zinc-900 text-white font-semibold text-sm rounded-full hover:bg-black">Ergebnisse anzeigen</button>
+                <button onClick={() => suchen()} className="h-10 px-5 bg-marke text-white font-semibold text-sm rounded-full hover:bg-marke-dunkel">Ergebnisse anzeigen</button>
               </div>
             </div>
           )}
@@ -369,7 +369,7 @@ export default function Suche() {
             <div className="rounded-2xl border border-dashed border-zinc-300 p-10 text-center flex flex-col items-center gap-3">
               <p className="font-semibold">Keine passenden Angebote</p>
               <p className="text-sm text-zinc-500 max-w-sm">Vergrößere den Umkreis, entferne einzelne Filter oder wähle einen größeren Abstand zur Haltestelle.</p>
-              <button onClick={zuruecksetzen} className="h-9 px-4 rounded-full border border-zinc-300 text-sm font-semibold hover:border-black">Filter zurücksetzen</button>
+              <button onClick={zuruecksetzen} className="h-9 px-4 rounded-full border border-zinc-300 text-sm font-semibold hover:border-marke">Filter zurücksetzen</button>
             </div>
           ) : (
             <Ergebnisliste anzeigen={ergebnis.anzeigen} naechste={ergebnis.naechste} aktivId={auswahlId} onHover={setHoverId}
@@ -397,7 +397,7 @@ export default function Suche() {
 
       {/* Umschalter Liste/Karte auf schmalen Bildschirmen */}
       <button onClick={() => { setAnsicht(ansicht === 'liste' ? 'karte' : 'liste'); window.scrollTo({ top: 0 }); }}
-        className="lg:hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-[950] h-12 px-5 rounded-full bg-zinc-900 text-white text-sm font-semibold shadow-2xl flex items-center gap-2">
+        className="lg:hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-[950] h-12 px-5 rounded-full bg-marke text-white text-sm font-semibold shadow-2xl flex items-center gap-2">
         {ansicht === 'liste' ? (
           <><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14" /></svg>Karte</>
         ) : (

@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
-import { Outfit } from "next/font/google";
+import { Fredoka, Nunito } from "next/font/google";
 import "./globals.css";
 import Rahmen from "./Rahmen";
 import { BESCHREIBUNG, SEITEN_NAME, SEITEN_URL, vorschau } from "../lib/seite";
 import { BASIS } from "../lib/basis";
 
-const outfit = Outfit({
-  subsets: ["latin"],
-});
+// Schriften werden beim Bauen heruntergeladen und von unserer Seite ausgeliefert, nicht von Google
+const nunito = Nunito({ subsets: ["latin"], variable: "--font-text" });
+const fredoka = Fredoka({ subsets: ["latin"], weight: ["500", "600", "700"], variable: "--font-titelschrift" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(`${SEITEN_URL}/`),
@@ -30,8 +30,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="de">
-      <body className={`${outfit.className} antialiased min-h-screen flex flex-col bg-zinc-50 text-zinc-900`}>
+    <html lang="de" className={`${nunito.variable} ${fredoka.variable}`}>
+      <body className={`font-sans antialiased min-h-screen flex flex-col bg-zinc-50 text-zinc-900`}>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(STRUKTUR) }} />
         <Rahmen>{children}</Rahmen>
       </body>

@@ -101,7 +101,7 @@ export default function Ortssuche({ ort, onChange, platzhalter = 'Ort oder PLZ, 
           else if (e.key === 'Escape') { setOffen(false); setMarkiert(-1); }
           else if (e.key === 'Enter' && sichtbar.length) { e.preventDefault(); waehle(sichtbar[Math.max(markiert, 0)]); }
         }}
-        className="w-full h-[38px] bg-white border border-zinc-200 rounded-md px-3 pr-8 text-sm font-medium focus:ring-1 focus:ring-black outline-none placeholder:text-zinc-500"
+        className="w-full h-[38px] bg-white border border-zinc-200 rounded-md px-3 pr-8 text-sm font-medium focus:ring-1 focus:ring-marke outline-none placeholder:text-zinc-500"
       />
       {ort && (
         <button type="button" title="Ort entfernen" aria-label="Ort entfernen" onClick={() => { onChange(null); setText(''); setVorschlaege([]); }} className="absolute right-2 top-1/2 -translate-y-1/2 text-zinc-500 hover:text-black text-lg leading-none">×</button>
